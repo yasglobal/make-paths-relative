@@ -1,0 +1,44 @@
+{
+	"slug": "make-paths-relative",
+	"name": "Make Paths Relative",
+	"mainFile": "make-paths-relative.php",
+	"textDomain": "make-paths-relative",
+	"requires": {
+		"wp": "4.7",
+		"php": "5.6"
+	},
+	"build": [
+		{
+			"src": "assets/css",
+			"out": "assets/css",
+			"ext": "css",
+			"versioned": true
+		}
+	],
+	"tests": {
+		"matrix": [
+			{
+				"wp": "5.9",
+				"php": "7.4"
+			},
+			{
+				"wp": "latest",
+				"php": "7.4"
+			},
+			{
+				"wp": "latest",
+				"php": "8.4"
+			}
+		]
+	},
+	"versionFiles": [
+		{
+			"file": "includes/class-make-paths-relative.php",
+			"pattern": "public \\$version = '([^']+)';"
+		}
+	],
+	"preview": {
+		"landingPage": "/wp-admin/admin.php?page=make-paths-relative-settings",
+		"description": "Opens the Make Paths Relative settings screen."
+	}
+}

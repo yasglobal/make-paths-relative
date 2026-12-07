@@ -1,7 +1,7 @@
 === Make Paths Relative ===
 Contributors: sasiddiqui
 Tags: Relative Links, Relative Paths, SEO-Friendly URLs, Migration, Remove Domain
-Requires at least: 2.6
+Requires at least: 4.7
 Tested up to: 7.1
 Stable tag: 2.1.1
 License: GPLv3

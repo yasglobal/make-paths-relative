@@ -25,3 +25,6 @@ yarn.lock
 
 # Windows junk
 Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
