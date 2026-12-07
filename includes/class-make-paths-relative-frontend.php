@@ -21,13 +21,6 @@ final class Make_Paths_Relative_Frontend {
 	private $internal_domains = array();
 
 	/**
-	 * Sources from where domain needs to be removed.
-	 *
-	 * @var array
-	 */
-	private $remove_domain = array();
-
-	/**
 	 * Class constructor.
 	 */
 	public function __construct() {
@@ -60,8 +53,6 @@ final class Make_Paths_Relative_Frontend {
 			if ( isset( $remove_domain_sources['body'] )
 				&& 1 === (int) $remove_domain_sources['body']
 			) {
-				$this->remove_domain[] = 'body';
-
 				add_action( 'init', array( $this, 'init_html' ), 1 );
 				add_action( 'shutdown', array( $this, 'shutdown_html' ), 999999 );
 			}
@@ -69,8 +60,6 @@ final class Make_Paths_Relative_Frontend {
 			if ( isset( $remove_domain_sources['scripts'] )
 				&& 1 === (int) $remove_domain_sources['scripts']
 			) {
-				$this->remove_domain[] = 'scripts';
-
 				add_filter(
 					'script_loader_src',
 					array( $this, 'relative_scripts_styles' ),
@@ -81,8 +70,6 @@ final class Make_Paths_Relative_Frontend {
 			if ( isset( $remove_domain_sources['stylesheets'] )
 				&& 1 === (int) $remove_domain_sources['stylesheets']
 			) {
-				$this->remove_domain[] = 'stylesheets';
-
 				add_filter(
 					'style_loader_src',
 					array( $this, 'relative_scripts_styles' ),

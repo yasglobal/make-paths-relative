@@ -89,11 +89,6 @@ final class Make_Paths_Relative {
 			array( 'Make_Paths_Relative', 'plugin_activate' )
 		);
 
-		register_uninstall_hook(
-			MAKE_PATHS_RELATIVE_FILE,
-			array( 'Make_Paths_Relative', 'plugin_uninstall' )
-		);
-
 		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 	}
 
