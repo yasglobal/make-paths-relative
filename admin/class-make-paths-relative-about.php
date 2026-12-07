@@ -36,11 +36,10 @@ class Make_Paths_Relative_About {
 			<div class="float">
 				<h1>
 					<?php
-						esc_html_e(
-							// translators: After `v` there will be a Plugin version.
-							// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-							'Make Paths Relative v' . MAKE_PATHS_RELATIVE_VERSION,
-							'make-paths-relative'
+						printf(
+							/* translators: %s: Plugin version. */
+							esc_html__( 'Make Paths Relative v%s', 'make-paths-relative' ),
+							esc_html( MAKE_PATHS_RELATIVE_VERSION )
 						);
 					?>
 				</h1>
@@ -76,8 +75,7 @@ class Make_Paths_Relative_About {
 				</div>
 
 				<div class="float">
-					<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<img src="<?php echo $img_src . '/make-paths-relative.svg'; ?>" alt="<?php esc_html_e( 'Make Paths Relative', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'Make Paths Relative', 'make-paths-relative' ); ?>" />
+					<img src="<?php echo esc_url( $img_src . '/make-paths-relative.svg' ); ?>" alt="<?php esc_attr_e( 'Make Paths Relative', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'Make Paths Relative', 'make-paths-relative' ); ?>" />
 				</div>
 
 				<div class="product">
@@ -95,8 +93,7 @@ class Make_Paths_Relative_About {
 
 				<div class="box recommended">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/custom-permalinks.svg'; ?>" alt="<?php esc_html_e( 'Custom Permalinks', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'Custom Permalinks', 'make-paths-relative' ); ?>"/>
+							<img src="<?php echo esc_url( $img_src . '/custom-permalinks.svg' ); ?>" alt="<?php esc_attr_e( 'Custom Permalinks', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'Custom Permalinks', 'make-paths-relative' ); ?>"/>
 					</div>
 
 					<h3>
@@ -109,7 +106,7 @@ class Make_Paths_Relative_About {
 					esc_html_e( 'Custom Permalinks helps you to make your permalinks customized for <em>individual</em> posts, pages, tags or categories. It will <strong>NOT</strong> apply whole permalink structures, or automatically apply a category\'s custom permalink to the posts within that category.', 'make-paths-relative' );
 					?>
 					</p>
-					<a href="https://www.custompermalinks.com/" class="checkout-button" title="<?php esc_html_e( 'Custom Permalinks', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://www.custompermalinks.com/" class="checkout-button" title="<?php esc_attr_e( 'Custom Permalinks', 'make-paths-relative' ); ?>" target="_blank">
 					<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
@@ -117,8 +114,7 @@ class Make_Paths_Relative_About {
 
 				<div class="box recommended">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/prevent-xss-vulnerability.png'; ?>" alt="<?php esc_html_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" style="transform:scale(1.5)" />
+							<img src="<?php echo esc_url( $img_src . '/prevent-xss-vulnerability.png' ); ?>" alt="<?php esc_attr_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" style="transform:scale(1.5)" />
 					</div>
 
 					<h3>
@@ -134,15 +130,14 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/prevent-xss-vulnerability/" class="checkout-button" title="<?php esc_html_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/prevent-xss-vulnerability/" class="checkout-button" title="<?php esc_attr_e( 'Prevent XSS Vulnerability', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
 
 				<div class="box recommended">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/http-auth.svg'; ?>" alt="<?php esc_html_e( 'HTTP Auth', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'HTTP Auth', 'make-paths-relative' ); ?>" />
+							<img src="<?php echo esc_url( $img_src . '/http-auth.svg' ); ?>" alt="<?php esc_attr_e( 'HTTP Auth', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'HTTP Auth', 'make-paths-relative' ); ?>" />
 					</div>
 
 					<h3>
@@ -156,15 +151,14 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/http-auth/" class="checkout-button" title="<?php esc_html_e( 'HTTP Auth', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/http-auth/" class="checkout-button" title="<?php esc_attr_e( 'HTTP Auth', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
 
 				<div class="box">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/schema-for-article.svg'; ?>" alt="<?php esc_html_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" />
+							<img src="<?php echo esc_url( $img_src . '/schema-for-article.svg' ); ?>" alt="<?php esc_attr_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" />
 					</div>
 
 					<h3>
@@ -178,15 +172,14 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/schema-for-article/" class="checkout-button" title="<?php esc_html_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/schema-for-article/" class="checkout-button" title="<?php esc_attr_e( 'SCHEMA for Article', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
 
 				<div class="box">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/remove-links-and-scripts.svg'; ?>" alt="<?php esc_html_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" />
+							<img src="<?php echo esc_url( $img_src . '/remove-links-and-scripts.svg' ); ?>" alt="<?php esc_attr_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" />
 					</div>
 
 					<h3>
@@ -200,15 +193,14 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/remove-links-and-scripts/" class="checkout-button" title="<?php esc_html_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/remove-links-and-scripts/" class="checkout-button" title="<?php esc_attr_e( 'Remove Links and Scripts', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
 
 				<div class="box">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/media-post-permalink.png'; ?>" style="transform:scale(1.5)" alt="<?php esc_html_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" />
+							<img src="<?php echo esc_url( $img_src . '/media-post-permalink.png' ); ?>" style="transform:scale(1.5)" alt="<?php esc_attr_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" />
 					</div>
 
 					<h3>
@@ -222,15 +214,14 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/media-post-permalink/" class="checkout-button" title="<?php esc_html_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/media-post-permalink/" class="checkout-button" title="<?php esc_attr_e( 'Media Post Permalink', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
 
 				<div class="box">
 					<div class="img">
-						<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<img src="<?php echo $img_src . '/json-structuring-markup.svg'; ?>" alt="<?php esc_html_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" title="<?php esc_html_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" />
+							<img src="<?php echo esc_url( $img_src . '/json-structuring-markup.svg' ); ?>" alt="<?php esc_attr_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" title="<?php esc_attr_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" />
 					</div>
 
 					<h3>
@@ -244,7 +235,7 @@ class Make_Paths_Relative_About {
 						);
 						?>
 					</p>
-					<a href="https://wordpress.org/plugins/json-structuring-markup/" class="checkout-button" title="<?php esc_html_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" target="_blank">
+					<a href="https://wordpress.org/plugins/json-structuring-markup/" class="checkout-button" title="<?php esc_attr_e( 'JSON Structuring Markup', 'make-paths-relative' ); ?>" target="_blank">
 						<?php esc_html_e( 'Check it out', 'make-paths-relative' ); ?>
 					</a>
 				</div>
