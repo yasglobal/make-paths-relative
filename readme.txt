@@ -2,8 +2,8 @@
 Contributors: sasiddiqui
 Tags: Relative Links, Relative Paths, SEO-Friendly URLs, Migration, Remove Domain
 Requires at least: 2.6
-Tested up to: 6.8
-Stable tag: 2.1.0
+Tested up to: 7.1
+Stable tag: 2.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -64,6 +64,15 @@ This process defines you the steps to follow either you are installing through W
 2. You're done!
 
 ## Changelog
+
+= 2.1.1 - December 7, 2026 =
+
+* Security:
+  * Fixed a stored Cross-Site Scripting (XSS) issue (CVE-2026-135635) where removing the domain from body content could turn a crafted URL into a `javascript:` URL. Domains are now only removed when they form a complete URL prefix.
+  * Added a capability check and stricter sanitization when saving the settings.
+  * Escaped all output on the admin pages.
+* Bugs:
+  * Domains are no longer removed from inside longer hostnames (e.g. `example.com.other.com`) or paths.
 
 = 2.1.0 - July 11, 2024 =
 

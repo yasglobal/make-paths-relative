@@ -44,24 +44,24 @@ class Make_Paths_Relative_Admin {
 	 */
 	public function admin_menu() {
 		add_menu_page(
-			'Make Paths Relative Settings',
-			'Make Paths Relative',
+			__( 'Make Paths Relative Settings', 'make-paths-relative' ),
+			__( 'Make Paths Relative', 'make-paths-relative' ),
 			'activate_plugins',
 			'make-paths-relative-settings',
 			array( $this, 'admin_settings_page' )
 		);
 		$settings_page = add_submenu_page(
 			'make-paths-relative-settings',
-			'Make Paths Relative Settings',
-			'Settings',
+			__( 'Make Paths Relative Settings', 'make-paths-relative' ),
+			__( 'Settings', 'make-paths-relative' ),
 			'activate_plugins',
 			'make-paths-relative-settings',
 			array( $this, 'admin_settings_page' )
 		);
 		$about_page    = add_submenu_page(
 			'make-paths-relative-settings',
-			'About',
-			'About',
+			__( 'About', 'make-paths-relative' ),
+			__( 'About', 'make-paths-relative' ),
 			'activate_plugins',
 			'make-paths-relative-about-plugins',
 			array( $this, 'about_plugin' )
@@ -91,7 +91,7 @@ class Make_Paths_Relative_Admin {
 				MAKE_PATHS_RELATIVE_FILE
 			),
 			array(),
-			true
+			MAKE_PATHS_RELATIVE_VERSION
 		);
 	}
 
@@ -109,7 +109,7 @@ class Make_Paths_Relative_Admin {
 				MAKE_PATHS_RELATIVE_FILE
 			),
 			array(),
-			true
+			MAKE_PATHS_RELATIVE_VERSION
 		);
 	}
 
@@ -148,16 +148,13 @@ class Make_Paths_Relative_Admin {
 	 * @return string Shows version, forum link and LinkedIn Link.
 	 */
 	public function admin_footer_text() {
-		$footer_text = __( 'Need help with Make Paths Relative ', 'make-paths-relative' ) .
-		MAKE_PATHS_RELATIVE_VERSION .
-		__( '? Find support in ', 'make-paths-relative' ) .
-		'<a href="https://wordpress.org/support/plugin/make-paths-relative" target="_blank">' .
-			__( 'forums', 'make-paths-relative' ) .
-		'</a>' .
-		__( ' or connect with developer on ', 'make-paths-relative' ) .
-		' <a href="https://www.linkedin.com/in/sami-ahmed-siddiqui/" target="_blank">' .
-			__( 'LinkedIn', 'make-paths-relative' ) .
-		'</a>';
+		$footer_text = sprintf(
+			/* translators: 1: Plugin version, 2: Support forum link, 3: LinkedIn link. */
+			esc_html__( 'Need help with Make Paths Relative %1$s? Find support in %2$s or connect with developer on %3$s', 'make-paths-relative' ),
+			esc_html( MAKE_PATHS_RELATIVE_VERSION ),
+			'<a href="' . esc_url( 'https://wordpress.org/support/plugin/make-paths-relative' ) . '" target="_blank">' . esc_html__( 'forums', 'make-paths-relative' ) . '</a>',
+			'<a href="' . esc_url( 'https://www.linkedin.com/in/sami-ahmed-siddiqui/' ) . '" target="_blank">' . esc_html__( 'LinkedIn', 'make-paths-relative' ) . '</a>'
+		);
 
 		return $footer_text;
 	}
@@ -175,21 +172,9 @@ class Make_Paths_Relative_Admin {
 	 *                      Contact and About.
 	 */
 	public function settings_link( $links ) {
-		$about_link = sprintf(
-			// translators: %s replaced with the link.
-			__( '<a href="%s" title="About">About</a>', 'make-paths-relative' ),
-			'admin.php?page=make-paths-relative-about-plugins'
-		);
-		$contact_link = sprintf(
-			// translators: %s replaced with the link.
-			__( '<a href="%s" title="Contact">Contact</a>', 'make-paths-relative' ),
-			'https://www.linkedin.com/in/sami-ahmed-siddiqui/'
-		);
-		$settings_link = sprintf(
-			// translators: %s replaced with the link.
-			__( '<a href="%s" title="Settings">Settings</a>', 'make-paths-relative' ),
-			'admin.php?page=make-paths-relative-settings'
-		);
+		$about_link    = '<a href="' . esc_url( admin_url( 'admin.php?page=make-paths-relative-about-plugins' ) ) . '" title="' . esc_attr__( 'About', 'make-paths-relative' ) . '">' . esc_html__( 'About', 'make-paths-relative' ) . '</a>';
+		$contact_link  = '<a href="' . esc_url( 'https://www.linkedin.com/in/sami-ahmed-siddiqui/' ) . '" title="' . esc_attr__( 'Contact', 'make-paths-relative' ) . '">' . esc_html__( 'Contact', 'make-paths-relative' ) . '</a>';
+		$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=make-paths-relative-settings' ) ) . '" title="' . esc_attr__( 'Settings', 'make-paths-relative' ) . '">' . esc_html__( 'Settings', 'make-paths-relative' ) . '</a>';
 
 		array_unshift( $links, $settings_link );
 		array_unshift( $links, $contact_link );

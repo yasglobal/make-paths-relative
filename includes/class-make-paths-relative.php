@@ -19,7 +19,7 @@ final class Make_Paths_Relative {
 	 *
 	 * @var string
 	 */
-	public $version = '2.1.0';
+	public $version = '2.1.1';
 
 	/**
 	 * Class constructor.
