@@ -74,6 +74,9 @@ This process defines you the steps to follow either you are installing through W
 * Bugs:
   * Domains are no longer removed from inside longer hostnames (e.g. `example.com.other.com`) or paths.
   * Body content no longer gets a literal `\n` before a digit that starts a line ([#16](https://github.com/yasglobal/make-paths-relative/issues/16)).
+* Enhancements:
+  * Translations now load from WordPress.org language packs, so the plugin no longer calls `load_plugin_textdomain()`.
+  * Raised the minimum WordPress version to 4.7, which the plugin already needed.
 
 = 2.1.0 - July 11, 2024 =
 
