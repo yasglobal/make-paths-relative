@@ -1,69 +1,77 @@
 === Make Paths Relative ===
 Contributors: sasiddiqui
-Tags: Relative Links, Relative Paths, SEO-Friendly URLs, Migration, Remove Domain
+Tags: relative links, relative paths, relative urls, migration, remove domain
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
+Requires PHP: 5.6
 Stable tag: 2.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Convert Absolute URLs to be relative in your fingertip.
+Turn your site's absolute URLs into relative paths, so links and assets keep working on any domain.
 
-## Description
+== Description ==
 
-This powerful plugin simplifies website maintenance by automatically converting absolute paths (URLs) for resources like links, scripts, stylesheets, and images to relative paths. This ensures your website functions flawlessly regardless of its location on a server or domain.
+Make Paths Relative removes your site's domain from URLs on the front end. A link to `https://example.com/about/` becomes `/about/`, so the page works the same on `example.com`, `staging.example.com` or a local copy.
 
-### Enhanced Efficiency and Flexibility
+Choose what to change:
 
-- **Seamless Relocation:** Move your website with confidence, knowing all paths will adjust accordingly, preventing broken links and preserving a seamless user - experience.
-- **Centralized Control:** Update paths once in a central location, eliminating the need for tedious, site-wide modifications.
-- **Potential Performance Boost:** Relative paths can, in some cases, improve website loading times.
+* **Body content**: links, images, inline styles and scripts inside the `<body>` tag.
+* **Scripts**: the `src` of scripts WordPress loads.
+* **Stylesheets**: the `href` of stylesheets WordPress loads, and the theme's stylesheet directory URL.
 
-### Whitelist Your Domains (Optional)
+By default only the site's own address is removed. You can list other domains, one per line, to treat them as internal too. Links to any other site are never changed.
 
-For extra control, you can specify a list of domains that will always be converted to relative paths. This ensures internal links are always optimized while allowing external resources to function properly.
+= Features =
 
-### Embrace a Streamlined Approach
+* Works on the front end only. Admin pages and feeds keep full URLs.
+* Removes a domain only when it is the start of a complete URL, never from inside a longer hostname or path.
+* Handles plain and JSON-escaped URLs (`https:\/\/example.com\/`).
+* Lists several internal domains, including a subdirectory such as `example.com/blog`.
+* Turns everything on at activation with one filter.
 
-This plugin empowers you to focus on creating exceptional content while eliminating the burden of managing absolute paths. Take control, optimize your workflow, and ensure your website's continued success!
+== Installation ==
 
-### Filters
+= From within WordPress =
 
-If you want to make plugin works and all the paths relative without going to check/visit Settings Page so, just add this line in your theme's `functions.php`.
+1. Go to **Plugins > Add New**.
+2. Search for "Make Paths Relative".
+3. Install and activate it.
 
-`
-add_filter( 'make_paths_relative_activate_all', '__return_true' );
-`
+= Manually =
 
-**Note**: Make sure to check the settings Page.
+1. Upload the `make-paths-relative` folder to `/wp-content/plugins/`.
+2. Activate the plugin in **Plugins**.
 
-### Bug reports
+= After activation =
 
-Bug reports for **Make Paths Relative** are [welcomed on GitHub](https://github.com/yasglobal/make-paths-relative/issues/). Please note GitHub is not a support forum, and issues that aren't properly qualified as bugs will be closed.
+1. Go to **Make Paths Relative > Settings**.
+2. Leave **Define Site Addresses** blank to use the site's address, or list your domains without `http://` or `https://`, one per line.
+3. Tick **Body Content**, **Script(s) under head tag** and **Stylesheet(s) under head tag** as needed, then save.
 
-## Installation
+== Frequently Asked Questions ==
 
-This process defines you the steps to follow either you are installing through WordPress or Manually from FTP.
+= Where are the settings? =
 
-### From within WordPress
+In the admin menu under **Make Paths Relative > Settings**. Only users who can activate plugins see it.
 
-1. Visit 'Plugins > Add New'
-2. Search for Make Paths Relative
-3. Activate Make Paths Relative from your Plugins page.
-4. Go to **"after activation"** below.
+= Which URLs are changed? =
 
-### Manually
+Only URLs that start with one of your internal domains, with `http://`, `https://` or `//` in front. All other URLs stay as they are.
 
-1. Upload the `make-paths-relative` folder to the `/wp-content/plugins/` directory
-2. Activate Make Paths Relative through the 'Plugins' menu in WordPress
-3. Go to **"after activation"** below.
+= Something looks broken. How do I turn it off? =
 
-### After activation
+Untick every option in **Make Paths Relative > Settings** and save, or deactivate the plugin. Clear your page cache afterwards.
 
-1. Go to the plugin settings page and set up the plugin for your site.
-2. You're done!
+= Can I turn everything on without visiting the settings? =
 
-## Changelog
+Yes. Add this filter before you activate the plugin, for example in your theme's `functions.php` or a must-use plugin:
+
+`add_filter( 'make_paths_relative_activate_all', '__return_true' );`
+
+On activation it turns on body content, scripts and stylesheets for the site's own address. It only runs at activation; after that, change the options in the settings.
+
+== Changelog ==
 
 = 2.1.1 - December 7, 2026 =
 
