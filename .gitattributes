@@ -26,3 +26,7 @@ CODE_OF_CONDUCT.md   export-ignore
 ACCESSIBILITY.md     export-ignore
 assets/css/src       export-ignore
 assets/js/src        export-ignore
+
+# Development files; not part of the plugin zip (wp-plugin-tools).
+SUPPORT.md           export-ignore
+design               export-ignore
