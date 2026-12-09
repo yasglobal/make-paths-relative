@@ -1,0 +1,13 @@
+{
+	"name": "Make Paths Relative",
+	"platform": "wordpress",
+	"description": "Turn your site's absolute URLs into relative paths, so links and assets keep working on any domain.",
+	"tagline": "Relative URLs that work on any domain",
+	"accent": "#A3E635",
+	"author": {
+		"name": "Sami Ahmed Siddiqui",
+		"url": "https://www.linkedin.com/in/sami-ahmed-siddiqui/"
+	},
+	"homepage": "https://wordpress.org/plugins/make-paths-relative/",
+	"topics": [ "relative-path", "relative-links", "portable-urls", "url-migration", "domain-move", "subdomain-migration", "multisite-compatibility", "seo-friendly-urls", "links", "optimization", "wordpress-plugins", "wordpress-development", "wordpress", "wordpress-plugin" ]
+}
